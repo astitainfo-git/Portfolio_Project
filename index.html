@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTITA DESIGN | Creative Agency</title>
+    <meta name="description" content="We are a creative agency specializing in video production, marketing, and digital experiences.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0f172a',
+                            blue: '#38bdf8',
+                            glow: '#67e8f9',
+                            gray: '#94a3b8'
+                        },
+                        dark: {
+                            800: '#111111',
+                            700: '#1a1a1a'
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                        'spin-fast': 'spin 3s linear infinite',
+                        'marquee-fast': 'marquee 15s linear infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Dots Background replacing Canvas for better performance and layout coverage */
+        body {
+            background-color: rgb(0 0 0 / var(--tw-bg-opacity, 1));
+            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1.5px, transparent 1.5px);
+            background-size: 40px 40px;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body class="text-gray-100 font-sans overflow-x-hidden selection:bg-brand-blue selection:text-black">
+
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 z-[10000] bg-black flex flex-col items-center justify-center transition-opacity duration-700">
+        <div class="relative w-32 h-32 flex items-center justify-center mb-6">
+            <div class="absolute inset-0 rounded-full border-t-2 border-brand-blue animate-spin"></div>
+            <img src="assets/logos/logo.png" alt="Astita Design" class="w-16 h-16 object-contain z-10 animate-pulse" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span class="hidden text-brand-glow font-heading font-bold text-xl z-10 animate-pulse text-center">ASTITA<br>DESIGN</span>
+        </div>
+        <div class="text-white font-heading tracking-widest text-sm uppercase animate-pulse">Entering Experience</div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden lg:block pointer-events-none"></div>
+    <div class="cursor-outline hidden lg:block pointer-events-none"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-40 transition-all duration-300 bg-transparent mix-blend-difference" id="navbar">
+        <div class="max-w-[95%] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24 transition-all duration-300" id="navbar-container">
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center gap-3 group magnetic-btn transition-transform duration-300">
+                        <img src="assets/logos/logo.png" alt="Astita Design" class="h-10 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden flex-col">
+                            <span class="text-2xl font-heading font-bold text-white uppercase tracking-tighter">Astita Design.</span>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-12">
+                    <a href="#about" class="nav-link text-white text-sm font-semibold uppercase tracking-widest hover:text-brand-blue transition-colors">About</a>
+                    <a href="#services" class="nav-link text-white text-sm font-semibold uppercase tracking-widest hover:text-brand-blue transition-colors">Services</a>
+                    <a href="#portfolio" class="nav-link text-white text-sm font-semibold uppercase tracking-widest hover:text-brand-blue transition-colors">Work</a>
+                    <a href="#contact" class="nav-link text-white text-sm font-semibold uppercase tracking-widest hover:text-brand-blue transition-colors">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white focus:outline-none transition-colors">
+                        <i class="fa-solid fa-bars text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black fixed inset-0 z-50 flex flex-col justify-center items-center h-screen w-screen">
+            <button id="mobile-close-btn" class="absolute top-8 right-8 text-white text-4xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="flex flex-col space-y-8 text-center">
+                <a href="#home" class="text-4xl font-heading font-bold text-white hover:text-brand-blue uppercase tracking-tighter transition-colors">Home</a>
+                <a href="#about" class="text-4xl font-heading font-bold text-white hover:text-brand-blue uppercase tracking-tighter transition-colors">About</a>
+                <a href="#services" class="text-4xl font-heading font-bold text-white hover:text-brand-blue uppercase tracking-tighter transition-colors">Services</a>
+                <a href="#portfolio" class="text-4xl font-heading font-bold text-white hover:text-brand-blue uppercase tracking-tighter transition-colors">Work</a>
+                <a href="#contact" class="text-4xl font-heading font-bold text-white hover:text-brand-blue uppercase tracking-tighter transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex flex-col justify-center pt-20 bg-transparent overflow-hidden z-10">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none -z-10">
+            <div class="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-brand-blue/20 rounded-full mix-blend-screen filter blur-[120px] opacity-40 animate-blob"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-brand-glow/10 rounded-full mix-blend-screen filter blur-[120px] opacity-30 animate-blob" style="animation-delay: 2s;"></div>
+        </div>
+
+        <div class="max-w-[95%] mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
+            <h1 class="text-6xl md:text-[8rem] lg:text-[10rem] font-heading font-extrabold text-white leading-[0.85] tracking-tighter uppercase mb-6" data-aos="fade-up" data-aos-duration="1200">
+                Crafting <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue to-white">Pixels</span> & <br>
+                Emotions.
+            </h1>
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mt-12 md:mt-24" data-aos="fade-up" data-aos-delay="300">
+                <p class="text-xl md:text-2xl text-brand-gray font-light max-w-xl leading-relaxed mb-8 md:mb-0">
+                    We turn digital dreams into delightful realities through cinematic video production and strategic branding.
+                </p>
+                <a href="#portfolio" class="magnetic-btn w-32 h-32 rounded-full border border-brand-blue/50 flex items-center justify-center text-white hover:bg-brand-blue hover:text-black transition-all duration-300 group bg-black/50 backdrop-blur-sm">
+                    <span class="font-bold tracking-widest text-xs uppercase group-hover:scale-110 transition-transform text-center">Explore <br> Work</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Marquee Section -->
+    <section class="h-fit select-none border-y border-white/10 z-20 relative bg-black/80 backdrop-blur-md">
+        <div class="py-8 h-fit flex overflow-x-hidden justify-center items-center relative w-full">
+            <div class="flex whitespace-nowrap animate-marquee-fast">
+                <!-- Group 1 -->
+                <span class="text-[32px] md:text-[80px] leading-relaxed font-normal text-white font-heading inline-flex justify-center items-center">
+                    <span class="pl-2 text-brand-gray/50">//</span><span class="text-[#FFE500] font-bold px-2">60+</span>Projects Launched
+                </span>
+                <span class="text-[32px] md:text-[80px] leading-relaxed font-normal text-white font-heading inline-flex justify-center items-center ml-12">
+                    <span class="pl-2 text-brand-gray/50">//</span><span class="text-[#C88CE5] font-bold px-2">450+</span>Brands Developed
+                </span>
+                <span class="text-[32px] md:text-[80px] leading-relaxed font-normal text-white font-heading inline-flex justify-center items-center ml-12">
+                    <span class="pl-2 text-brand-gray/50">//</span><span class="text-[#FFA133] font-bold px-2">120+</span>Success Stories
+                </span>
+                <span class="text-[32px] md:text-[80px] leading-relaxed font-normal text-white font-heading inline-flex justify-center items-center ml-12">
+                    <span class="pl-2 text-brand-gray/50">//</span><span class="text-[#B0DA69] font-bold px-2">120+</span>Creative Talents
+                </span>
+                <!-- Group 2 (Duplicate for loop) -->
+                <span class="text-[32px] md:text-[80px] leading-relaxed font-normal text-white font-heading inline-flex justify-center items-center ml-12">
+                    <span class="pl-2 text-brand-gray/50">//</span><span class="text-[#FFE500] font-bold px-2">60+</span>Projects Launched
+                </span>
+                <span class="text-[32px] md:text-[80px] leading-relaxed font-normal text-white font-heading inline-flex justify-center items-center ml-12">
+                    <span class="pl-2 text-brand-gray/50">//</span><span class="text-[#C88CE5] font-bold px-2">450+</span>Brands Developed
+                </span>
+                <span class="text-[32px] md:text-[80px] leading-relaxed font-normal text-white font-heading inline-flex justify-center items-center ml-12">
+                    <span class="pl-2 text-brand-gray/50">//</span><span class="text-[#FFA133] font-bold px-2">120+</span>Success Stories
+                </span>
+                <span class="text-[32px] md:text-[80px] leading-relaxed font-normal text-white font-heading inline-flex justify-center items-center ml-12">
+                    <span class="pl-2 text-brand-gray/50">//</span><span class="text-[#B0DA69] font-bold px-2">120+</span>Creative Talents
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Horizontal Scroll Portfolio Section -->
+    <section id="portfolio" class="py-24 relative bg-transparent z-10">
+        <div class="max-w-[95%] mx-auto px-4 mb-12">
+            <h2 class="text-5xl md:text-7xl font-heading font-bold text-white uppercase tracking-tighter leading-none" data-aos="fade-up">Featured <br><span class="text-brand-blue">Projects</span></h2>
+            <p class="text-brand-gray mt-4 text-lg">Scroll horizontally to view our gallery</p>
+        </div>
+
+        <div class="sections-container flex z-30 flex-nowrap overflow-x-auto scrollbar-hide w-full h-[85vh] cursor-grab active:cursor-grabbing pb-8" style="scroll-behavior: auto;">
+            
+            <!-- Panel 1 -->
+            <section class="w-full md:w-[90vw] shrink-0 snap-center box-border h-full panel flex justify-center items-center px-4">
+                <div class="grid relative rounded-[20px] bg-black overflow-hidden grid-rows-4 md:grid-rows-7 grid-cols-2 md:grid-cols-4 lg:grid-cols-5 h-full w-full gap-4 p-4 border border-white/10">
+                    
+                    <div class="cursor-view-hover rounded-[10px] overflow-hidden col-span-2 md:row-span-4 cursor-none" data-color="#8F95FE">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover">
+                    </div>
+                    <div class="cursor-view-hover rounded-[10px] overflow-hidden col-span-2 md:row-span-3 cursor-none" data-color="#EF8B23">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover">
+                    </div>
+                    <div class="cursor-view-hover rounded-[10px] overflow-hidden col-span-2 md:row-start-5 md:row-span-3 cursor-none" data-color="#E30613">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover">
+                    </div>
+                    <div class="cursor-view-hover rounded-[10px] overflow-hidden col-span-2 md:col-start-3 md:row-start-4 md:row-span-4 cursor-none" data-color="#38bdf8">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover">
+                    </div>
+                    <div class="cursor-view-hover hidden lg:block rounded-[10px] overflow-hidden col-span-1 md:col-start-5 md:row-start-1 md:row-end-[8] cursor-none" data-color="#B0DA69">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=640&auto=format&fit=crop" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel 2 -->
+            <section class="w-full md:w-[90vw] shrink-0 snap-center box-border h-full panel flex justify-center items-center px-4">
+                <div class="grid relative rounded-[20px] bg-black overflow-hidden grid-rows-4 md:grid-rows-7 grid-cols-2 md:grid-cols-7 lg:grid-cols-9 h-full w-full gap-4 p-4 border border-white/10">
+                    <div class="cursor-view-hover rounded-[10px] overflow-hidden col-span-2 md:col-span-4 row-start-1 row-end-[8] cursor-none" data-color="#C88CE5">
+                        <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover">
+                    </div>
+                    <div class="cursor-view-hover rounded-[10px] overflow-hidden hidden md:block md:col-start-5 md:col-span-2 md:row-span-4 cursor-none" data-color="#EF8B23">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover">
+                    </div>
+                    <div class="cursor-view-hover rounded-[10px] overflow-hidden md:col-start-7 md:row-start-1 md:col-span-3 md:row-span-3 cursor-none" data-color="#FFE500">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover">
+                    </div>
+                    <div class="cursor-view-hover rounded-[10px] overflow-hidden md:col-start-5 md:row-start-5 md:col-span-2 md:row-span-3 cursor-none" data-color="#38bdf8">
+                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover">
+                    </div>
+                    <div class="cursor-view-hover rounded-[10px] overflow-hidden hidden md:block md:col-start-7 md:row-start-4 md:col-span-3 md:row-span-4 cursor-none" data-color="#E30613">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-32 relative z-10 bg-black border-t border-white/10">
+        <div class="max-w-[95%] mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-5xl md:text-7xl font-heading font-bold text-white uppercase tracking-tighter leading-none mb-16" data-aos="fade-up">Our <br><span class="text-brand-blue">Services</span></h2>
+            
+            <div class="border-t border-white/10 flex flex-col">
+                <!-- Service 1 -->
+                <div class="group border-b border-white/10 py-10 md:py-16 hover:bg-white/[0.02] transition-colors duration-500 cursor-pointer px-4 flex flex-col md:flex-row md:items-center justify-between" data-aos="fade-up">
+                    <div class="flex items-center gap-8 mb-6 md:mb-0">
+                        <div class="w-16 h-16 rounded-full bg-dark-800 flex items-center justify-center shrink-0 border border-white/5">
+                            <svg class="w-8 h-8 text-brand-blue animate-spin-slow group-hover:scale-125 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-4xl md:text-6xl text-white font-heading font-bold uppercase tracking-tighter group-hover:text-brand-blue transition-colors group-hover:translate-x-4 duration-500">Video Production</h3>
+                    </div>
+                    <div class="md:w-1/3">
+                        <p class="text-brand-gray text-lg">Cinematic brand stories, commercials, and high-end creative shoots.</p>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="group border-b border-white/10 py-10 md:py-16 hover:bg-white/[0.02] transition-colors duration-500 cursor-pointer px-4 flex flex-col md:flex-row md:items-center justify-between" data-aos="fade-up">
+                    <div class="flex items-center gap-8 mb-6 md:mb-0">
+                        <div class="w-16 h-16 rounded-full bg-dark-800 flex items-center justify-center shrink-0 border border-white/5">
+                            <svg class="w-8 h-8 text-[#FFE500] animate-spin-fast group-hover:scale-125 transition-transform" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 12 L12 22 M12 12 L3 5 M12 12 L21 5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-4xl md:text-6xl text-white font-heading font-bold uppercase tracking-tighter group-hover:text-brand-blue transition-colors group-hover:translate-x-4 duration-500">Video Editing</h3>
+                    </div>
+                    <div class="md:w-1/3">
+                        <p class="text-brand-gray text-lg">Dynamic editing, motion graphics, and post-production mastery.</p>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="group border-b border-white/10 py-10 md:py-16 hover:bg-white/[0.02] transition-colors duration-500 cursor-pointer px-4 flex flex-col md:flex-row md:items-center justify-between" data-aos="fade-up">
+                    <div class="flex items-center gap-8 mb-6 md:mb-0">
+                        <div class="w-16 h-16 rounded-full bg-dark-800 flex items-center justify-center shrink-0 border border-white/5">
+                            <svg class="w-8 h-8 text-[#C88CE5] animate-[spin_4s_linear_infinite] group-hover:scale-125 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 4 Q14 12 9 20 M15 4 Q10 12 15 20"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-4xl md:text-6xl text-white font-heading font-bold uppercase tracking-tighter group-hover:text-brand-blue transition-colors group-hover:translate-x-4 duration-500">Marketing Strategy</h3>
+                    </div>
+                    <div class="md:w-1/3">
+                        <p class="text-brand-gray text-lg">Data-driven SEO, ad campaigns, and brand positioning.</p>
+                    </div>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="group border-b border-white/10 py-10 md:py-16 hover:bg-white/[0.02] transition-colors duration-500 cursor-pointer px-4 flex flex-col md:flex-row md:items-center justify-between" data-aos="fade-up">
+                    <div class="flex items-center gap-8 mb-6 md:mb-0">
+                        <div class="w-16 h-16 rounded-full bg-dark-800 flex items-center justify-center shrink-0 border border-white/5">
+                            <svg class="w-8 h-8 text-[#FFA133] animate-pulse group-hover:scale-125 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M5 2h8a10 10 0 0 1 0 20H5V2z" stroke="currentColor" stroke-width="2" fill="none"/>
+                                <path d="M9 6v12h4a6 6 0 0 0 0-12H9z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-4xl md:text-6xl text-white font-heading font-bold uppercase tracking-tighter group-hover:text-brand-blue transition-colors group-hover:translate-x-4 duration-500">Digital Platforms</h3>
+                    </div>
+                    <div class="md:w-1/3">
+                        <p class="text-brand-gray text-lg">Cutting-edge web development and interactive experiences.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ideas / Video Grid Container (Horizontal Scrollable) -->
+    <section id="ideas-section" class="py-24 bg-black border-t border-white/10 relative z-10 overflow-hidden">
+        <div class="max-w-[95%] mx-auto px-4 sm:px-6 lg:px-8 mb-12 flex justify-between items-end">
+            <div>
+                <h2 class="text-3xl font-heading font-bold text-brand-gray uppercase tracking-widest" data-aos="fade-up">Visual Ideas</h2>
+                <p class="text-brand-gray/50 mt-2 text-sm">(Hover to play)</p>
+            </div>
+            
+            <!-- Scrolling Icons for Ideas Section -->
+            <div class="flex gap-4">
+                <button class="scroll-left-btn w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors text-white group" aria-label="Scroll Left">
+                    <i class="fa-solid fa-chevron-left group-hover:-translate-x-1 transition-transform"></i>
+                </button>
+                <button class="scroll-right-btn w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors text-white group" aria-label="Scroll Right">
+                    <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Modified width to lg:w-[18vw] as requested -->
+        <div class="sections-container flex overflow-x-auto scrollbar-hide gap-6 px-4 md:px-12 pb-8 w-full cursor-grab active:cursor-grabbing" style="scroll-behavior: auto;">
+            
+            <div class="idea shrink-0 w-[85vw] md:w-[35vw] lg:w-[18vw] snap-center rounded-2xl overflow-hidden aspect-[4/5] bg-dark-800 relative group border border-white/10">
+                <video class="idea-video w-full h-full object-cover" loop muted playsinline poster="https://images.unsplash.com/photo-1536240478700-b869070f9279?q=80&w=800&auto=format&fit=crop">
+                    <source src="https://cdn.coverr.co/videos/coverr-someone-is-typing-on-a-keyboard-4966/1080p.mp4" type="video/mp4">
+                </video>
+                <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-500 pointer-events-none"></div>
+            </div>
+
+            <div class="idea shrink-0 w-[85vw] md:w-[35vw] lg:w-[18vw] snap-center rounded-2xl overflow-hidden aspect-[4/5] bg-dark-800 relative group border border-white/10">
+                <video class="idea-video w-full h-full object-cover" loop muted playsinline poster="https://images.unsplash.com/photo-1601506521937-0121a7fc2a6b?q=80&w=800&auto=format&fit=crop">
+                    <source src="https://cdn.coverr.co/videos/coverr-working-on-a-laptop-2713/1080p.mp4" type="video/mp4">
+                </video>
+                <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-500 pointer-events-none"></div>
+            </div>
+
+            <div class="idea shrink-0 w-[85vw] md:w-[35vw] lg:w-[18vw] snap-center rounded-2xl overflow-hidden aspect-[4/5] bg-dark-800 relative group border border-white/10">
+                <video class="idea-video w-full h-full object-cover" loop muted playsinline poster="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=800&auto=format&fit=crop">
+                    <source src="https://cdn.coverr.co/videos/coverr-camera-display-of-a-woman-posing-6296/1080p.mp4" type="video/mp4">
+                </video>
+                <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-500 pointer-events-none"></div>
+            </div>
+
+            <div class="idea shrink-0 w-[85vw] md:w-[35vw] lg:w-[18vw] snap-center rounded-2xl overflow-hidden aspect-[4/5] bg-dark-800 relative group border border-white/10">
+                <video class="idea-video w-full h-full object-cover" loop muted playsinline poster="https://images.unsplash.com/photo-1579546929518-9e396f3cc809?q=80&w=800&auto=format&fit=crop">
+                    <source src="https://cdn.coverr.co/videos/coverr-typing-on-a-macbook-pro-1896/1080p.mp4" type="video/mp4">
+                </video>
+                <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-500 pointer-events-none"></div>
+            </div>
+            
+            <div class="idea shrink-0 w-[85vw] md:w-[35vw] lg:w-[18vw] snap-center rounded-2xl overflow-hidden aspect-[4/5] bg-dark-800 relative group border border-white/10">
+                <video class="idea-video w-full h-full object-cover" loop muted playsinline poster="https://images.unsplash.com/photo-1536240478700-b869070f9279?q=80&w=800&auto=format&fit=crop">
+                    <source src="https://cdn.coverr.co/videos/coverr-someone-is-typing-on-a-keyboard-4966/1080p.mp4" type="video/mp4">
+                </video>
+                <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-500 pointer-events-none"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 relative overflow-hidden bg-transparent z-10 border-t border-white/10">
+        <div class="max-w-[95%] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                
+                <div data-aos="fade-right">
+                    <h2 class="text-6xl md:text-8xl font-heading font-extrabold text-white leading-none uppercase tracking-tighter mb-8">
+                        Shall we <br><span class="text-brand-blue">get started?</span>
+                    </h2>
+                    <p class="text-brand-gray text-xl md:text-2xl font-light mb-12">Drop us a line and let's craft something beautiful together.</p>
+                    
+                    <div class="space-y-6">
+                        <a href="mailto:support@astitadesign.com" class="block text-3xl md:text-4xl text-white font-heading font-bold hover:text-brand-blue transition-colors">support@astitadesign.com</a>
+                        <a href="tel:+917588460911" class="block text-3xl md:text-4xl text-white font-heading font-bold hover:text-brand-blue transition-colors">+91 75884 60911</a>
+                    </div>
+                </div>
+
+                <div data-aos="fade-left">
+                    <form class="glass-card p-8 md:p-12 rounded-[2rem] border border-white/10 bg-black/50 backdrop-blur-md">
+                        <h3 class="text-2xl font-bold text-white mb-8 font-heading uppercase tracking-widest">Send Inquiry</h3>
+                        
+                        <div class="space-y-8">
+                            <div class="relative border-b border-white/20 pb-2">
+                                <input type="text" class="w-full bg-transparent text-white text-xl focus:outline-none placeholder-brand-gray/50" placeholder="Hi, my name is...">
+                            </div>
+                            
+                            <div class="relative border-b border-white/20 pb-2">
+                                <input type="email" class="w-full bg-transparent text-white text-xl focus:outline-none placeholder-brand-gray/50" placeholder="My email address is...">
+                            </div>
+
+                            <div class="relative border-b border-white/20 pb-2">
+                                <select class="w-full bg-transparent text-white text-xl focus:outline-none appearance-none cursor-pointer">
+                                    <option value="" disabled selected class="text-black">I'm willing to spend...</option>
+                                    <option value="1k-5k" class="text-black">$1,000 - $5,000</option>
+                                    <option value="5k-10k" class="text-black">$5,000 - $10,000</option>
+                                    <option value="10k+" class="text-black">$10,000+</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down absolute right-0 top-1 text-brand-gray pointer-events-none"></i>
+                            </div>
+
+                            <button type="submit" class="magnetic-btn mt-8 px-10 py-5 rounded-full bg-white text-black font-bold hover:bg-brand-blue transition-colors duration-300 text-lg tracking-widest uppercase flex items-center gap-4 group">
+                                Submit <i class="fa-solid fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-16 pb-8 bg-black relative border-t border-white/10">
+        <div class="max-w-[95%] mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <a href="#" class="text-3xl font-heading font-extrabold text-white uppercase tracking-tighter flex items-center gap-4">
+                    <img src="assets/logos/logo.png" class="h-8" onerror="this.style.display='none'">
+                    Astita Design.
+                </a>
+                <div class="text-brand-gray text-xs uppercase tracking-widest">
+                    © 2026 ASTITA DESIGN.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Setup horizontal scrollers mapping mouse wheel correctly
+        const horizontalScrollers = document.querySelectorAll('.sections-container');
+        horizontalScrollers.forEach(scroller => {
+            
+            // Mouse wheel mapping
+            scroller.addEventListener('wheel', (evt) => {
+                // If user is natively scrolling horizontally (trackpad), let them
+                if (Math.abs(evt.deltaX) > Math.abs(evt.deltaY)) return;
+
+                const isScrollingDown = evt.deltaY > 0;
+                const isScrollingUp = evt.deltaY < 0;
+                
+                // Calculate thresholds
+                const maxScrollLeft = scroller.scrollWidth - scroller.clientWidth;
+                const currentScrollLeft = Math.ceil(scroller.scrollLeft);
+                
+                // Allow vertical scrolling when hitting the absolute edges
+                if ((isScrollingDown && currentScrollLeft >= maxScrollLeft - 2) || 
+                    (isScrollingUp && currentScrollLeft <= 2)) {
+                    return;
+                }
+                
+                // Otherwise prevent vertical scroll and transform into horizontal scroll
+                evt.preventDefault();
+                scroller.scrollBy({ left: evt.deltaY * 3, behavior: 'auto' });
+            }, { passive: false });
+            
+            // Setup left/right navigation buttons if they exist
+            const section = scroller.closest('section');
+            const leftBtn = section?.querySelector('.scroll-left-btn');
+            const rightBtn = section?.querySelector('.scroll-right-btn');
+            
+            if (leftBtn) {
+                leftBtn.addEventListener('click', () => {
+                    scroller.scrollBy({ left: -window.innerWidth / 2, behavior: 'smooth' });
+                });
+            }
+            if (rightBtn) {
+                rightBtn.addEventListener('click', () => {
+                    scroller.scrollBy({ left: window.innerWidth / 2, behavior: 'smooth' });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
