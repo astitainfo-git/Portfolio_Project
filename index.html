@@ -117,7 +117,7 @@
                 </div>
 
                 <!-- Mobile Menu Button -->
-                <div class="md:hidden flex items-center">
+                <div class="md:hidden flex items-center relative z-[60]">
                     <button id="mobile-menu-btn" class="text-white focus:outline-none transition-colors">
                         <i class="fa-solid fa-bars text-3xl"></i>
                     </button>
@@ -127,9 +127,6 @@
         
         <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden md:hidden bg-black/80 backdrop-blur-xl fixed inset-0 z-50 flex flex-col justify-center items-center h-screen w-screen">
-            <button id="mobile-close-btn" class="absolute top-8 right-8 text-white text-4xl">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
             <div class="flex flex-col space-y-8 text-center">
                 <a href="#home" class="text-4xl font-heading font-bold text-white hover:text-brand-blue uppercase tracking-tighter transition-colors">Home</a>
                 <a href="#about" class="text-4xl font-heading font-bold text-white hover:text-brand-blue uppercase tracking-tighter transition-colors">About</a>
