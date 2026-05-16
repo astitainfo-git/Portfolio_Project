@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #060b13; 
+}
+::-webkit-scrollbar-thumb {
+    background: #1e293b; 
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #38bdf8; 
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Glassmorphism */
+.glass-card {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Custom Cursor */
+@media (pointer: fine) {
+    body {
+        cursor: none;
+    }
+    a, button, input, textarea, select, .cursor-pointer {
+        cursor: none;
+    }
+}
+
+.cursor-dot,
+.cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #38bdf8;
+    box-shadow: 0 0 10px #38bdf8;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.cursor-outline {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(56, 189, 248, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0px;
+    font-weight: bold;
+    color: transparent;
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                height 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                background-color 0.3s, 
+                border-color 0.3s,
+                font-size 0.3s,
+                color 0.3s;
+}
+
+/* Hover effects for cursor */
+.cursor-hover {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(56, 189, 248, 0.1);
+    border-color: rgba(103, 232, 249, 0.8);
+    backdrop-filter: blur(2px);
+}
+
+/* View mode for cursor (when hovering over portfolio) */
+.cursor-view {
+    width: 120px;
+    height: 120px;
+    background-color: var(--cursor-color, #38bdf8);
+    border-color: var(--cursor-color, #38bdf8);
+    color: #ffffff;
+    font-size: 16px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    border-radius: 50% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center;
+    white-space: pre-wrap;
+}
+.cursor-view-hidden .cursor-dot {
+    opacity: 0;
+}
+
+.cursor-magnetic {
+    width: 0px;
+    height: 0px;
+    opacity: 0;
+}
+
+/* Smooth active state for nav links */
+.nav-link.active {
+    color: #67e8f9;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: #38bdf8;
+    transition: width 0.3s ease;
+}
+.nav-link:hover::after, .nav-link.active::after {
+    width: 100%;
+}
+.nav-link {
+    position: relative;
+}
+
+/* Form inputs reset */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active{
+    -webkit-box-shadow: 0 0 0 30px #0f172a inset !important;
+    -webkit-text-fill-color: white !important;
+}
+
+/* Selection */
+::selection {
+    background: #38bdf8;
+    color: #060b13;
+}
+
+/* Marquee Animation */
+.marquee-container {
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    display: flex;
+}
+
+.marquee-content {
+    display: flex;
+    animation: marquee 20s linear infinite;
+}
+
+.marquee-content.reverse {
+    animation: marquee-reverse 20s linear infinite;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-reverse {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+}
+
+/* Portfolio Hover Image Reveal */
+.portfolio-item {
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    transition: padding 0.3s ease, background-color 0.3s ease;
+}
+.portfolio-item:hover {
+    background-color: rgba(255,255,255,0.02);
+    padding-left: 20px;
+    padding-right: 20px;
+}
