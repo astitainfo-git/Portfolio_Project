@@ -136,11 +136,11 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', () => {
         // Navbar shadow and blur
         if (window.scrollY > 50) {
-            navbar.classList.add('bg-dark-900/80', 'backdrop-blur-lg', 'border-b', 'border-white/5');
+            navbar.classList.add('bg-black/80', 'backdrop-blur-lg', 'border-b', 'border-white/5');
             navbarContainer.classList.remove('h-24');
             navbarContainer.classList.add('h-20');
         } else {
-            navbar.classList.remove('bg-dark-900/80', 'backdrop-blur-lg', 'border-b', 'border-white/5');
+            navbar.classList.remove('bg-black/80', 'backdrop-blur-lg', 'border-b', 'border-white/5');
             navbarContainer.classList.remove('h-20');
             navbarContainer.classList.add('h-24');
         }
